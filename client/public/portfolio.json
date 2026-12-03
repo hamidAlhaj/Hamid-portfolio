@@ -60,7 +60,7 @@
         },
         {
           "id": "articles",
-          "visible": true
+          "visible": false
         },
         {
           "id": "journey",
@@ -76,9 +76,41 @@
   },
   "projects": [
     {
+      "id": "1cf01663-f1c0-45f9-b9cf-3190da831e65",
+      "slug": "athar",
+      "position": 0,
+      "published": true,
+      "data": {
+        "name": "Athar (أثر)",
+        "tags": [
+          "NestJS",
+          "React Native",
+          "Expo",
+          "Next.js",
+          "PostgreSQL",
+          "Prisma",
+          "TypeScript",
+          "Team Leadership"
+        ],
+        "status": "Completed",
+        "content": "- Campaigns by category: medical aid, orphan sponsorship, home renovation, and any category an admin adds\n- Donations by bank transfer with receipt verification, cash at collection points, or a demo e-wallet\n- Instant in-app and WhatsApp notifications, then an official receipt with a verification QR code\n- Public transparency dashboard: collected, spent and remaining, with beneficiaries shown only by anonymous code\n- Android app for donors: https://expo.dev/artifacts/eas/M4Y0H_RlzVM4G4rtwzUQ1yTUl_bu4CuA2zLMHTl_1Vc.apk",
+        "gallery": [],
+        "liveUrl": "https://iathar-web.onrender.com/",
+        "category": "Full-stack",
+        "featured": true,
+        "imageUrl": "/images/projects/athar.svg",
+        "subtitle": "Team leader · Hackathon · Donation platform",
+        "githubUrl": "https://github.com/hamidAlhaj/salamiyah-hackathon",
+        "solutions": "Separation of duties enforced by roles: collectors confirm cash pledges, finance approves transfers, and demo payments are never counted as real money. The mobile app reads the API address from an environment variable and stores tokens in secure storage.",
+        "challenges": "Making sure every donation is counted exactly once in every total, and that no single user can complete a sensitive money flow alone. Running the mobile app on real phones over the local network.",
+        "description": "A bilingual (Arabic/English) web platform and Android app that helps the Salamiyah Local Council run donation campaigns transparently, from the donation to the official receipt and a public transparency dashboard.",
+        "contribution": "Team leader of a 5-member team: planned the work, divided tasks and wrote the project documentation. I built the NestJS + Prisma/PostgreSQL backend (106 REST endpoints, JWT and Google OAuth, role-based access, Swagger and Postman docs) and the React Native (Expo) donor app."
+      }
+    },
+    {
       "id": "a5573882-ad00-4068-a35e-eb8de13c1949",
       "slug": "api-security-auditor",
-      "position": 0,
+      "position": 1,
       "published": true,
       "data": {
         "name": "API Security Auditor Pro",
@@ -108,7 +140,7 @@
     {
       "id": "76a1688b-6611-44d2-870a-9bc76d2c45b5",
       "slug": "finora",
-      "position": 1,
+      "position": 2,
       "published": true,
       "data": {
         "name": "Finora",
@@ -136,7 +168,7 @@
     {
       "id": "9af4f431-fb92-48db-8ad7-c12585f7e584",
       "slug": "mystery-room",
-      "position": 2,
+      "position": 3,
       "published": true,
       "data": {
         "name": "Mystery Room",
@@ -164,7 +196,7 @@
     {
       "id": "f099679e-e29c-4016-a04a-3a1446a0ccba",
       "slug": "decisionlab",
-      "position": 3,
+      "position": 4,
       "published": true,
       "data": {
         "name": "DecisionLab",
@@ -191,7 +223,7 @@
     {
       "id": "237dbcf5-7efc-4307-875d-ea8a6b78c769",
       "slug": "note-taking",
-      "position": 4,
+      "position": 5,
       "published": true,
       "data": {
         "name": "Note-taking App",
@@ -219,7 +251,7 @@
     {
       "id": "52f94894-b583-459a-ad34-3fe95089cc9d",
       "slug": "elibrary",
-      "position": 5,
+      "position": 6,
       "published": true,
       "data": {
         "name": "eLibrary",
@@ -374,71 +406,7 @@
       }
     }
   ],
-  "articles": [
-    {
-      "id": "802595c4-30ac-4dfb-8e67-c06dd4bb8214",
-      "slug": "express-vs-nestjs",
-      "position": 0,
-      "published": true,
-      "data": {
-        "tags": [
-          "Express.js",
-          "NestJS",
-          "TypeScript"
-        ],
-        "title": "Express.js or NestJS? A practical perspective",
-        "topic": "Backend development",
-        "content": "I started learning Express.js more than a year ago. Its minimal approach gave me room to understand routes, middleware, and how an HTTP API works without hiding too much behind a framework.\n\nWhile working with NestJS in the Bytes4Future Bootcamp, the biggest difference for me was structure. Modules, controllers, and services make responsibilities easier to locate and help a team agree on a consistent project layout.\n\nI do not see this as a simple winner-versus-loser comparison. Express.js is still a solid choice when flexibility and a small footprint matter. NestJS brings useful conventions when an application or team needs more structure. The right choice depends on the project, the team, and the trade-offs you are willing to maintain.",
-        "excerpt": "What changes when you move from a lightweight, flexible framework to a more structured backend architecture?",
-        "coverUrl": "/images/articles/express-vs-nest.svg",
-        "linkedinUrl": "",
-        "publishedAt": null
-      },
-      "readTime": "1 min read"
-    },
-    {
-      "id": "3c080480-0a9d-41ac-9d0f-20d8e0f75878",
-      "slug": "authorization-is-more-than-roles",
-      "position": 1,
-      "published": true,
-      "data": {
-        "tags": [
-          "API Security",
-          "Authorization",
-          "NestJS"
-        ],
-        "title": "Authorization is more than a role check",
-        "topic": "API security",
-        "content": "Checking whether a user is signed in answers only part of the question. A role check tells us what a class of users may do, but it does not automatically prove that this particular user may access a particular record.\n\nFor example, a user with permission to view projects should not automatically be able to read every project in the database. The backend should verify workspace membership or ownership at the resource level, not rely only on a button being hidden in the frontend.\n\nA safer API combines authentication, role or permission checks, resource ownership, input validation, and consistent tests for allowed and denied cases. These controls solve different problems, so they should be designed together.",
-        "excerpt": "A user can have the right role and still be trying to access a record they do not own. Authorization needs more context.",
-        "coverUrl": "/images/articles/api-authorization.svg",
-        "linkedinUrl": "",
-        "publishedAt": null
-      },
-      "readTime": "1 min read"
-    },
-    {
-      "id": "baac2ee7-57c7-4808-9ede-9852b3c0ef98",
-      "slug": "building-api-security-auditor",
-      "position": 2,
-      "published": true,
-      "data": {
-        "tags": [
-          "OWASP API Top 10",
-          "Testing",
-          "Security"
-        ],
-        "title": "Building an API Security Auditor",
-        "topic": "Project notes",
-        "content": "For my graduation project, I worked on API Security Auditor Pro to make common API weaknesses easier to test and explain. The project brings request building, collections, scan history, and report generation into one workflow.\n\nThe checks focus on issues such as SQL injection, broken object-level authorization, weak authentication, mass assignment, and missing rate limits. A key design goal is to show why a finding matters, not simply mark a request as failed.\n\nThe project also taught me to distinguish a useful security signal from a confirmed vulnerability. Automated checks can help prioritize investigation, but findings still need careful verification and clear remediation guidance.",
-        "excerpt": "Lessons from turning API security concepts into a graduation project with repeatable checks and readable reports.",
-        "coverUrl": "/images/articles/api-auditor.svg",
-        "linkedinUrl": "",
-        "publishedAt": null
-      },
-      "readTime": "1 min read"
-    }
-  ],
+  "articles": [],
   "journey": [
     {
       "id": "21580019-549a-473f-98c2-1c99a210b824",
