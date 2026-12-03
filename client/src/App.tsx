@@ -18,6 +18,7 @@ const names: Record<string, string> = {
 // These project icons ship with the frontend, so cards and detail pages never
 // depend on GitHub image requests or older CMS/snapshot cover URLs.
 const localProjectCovers: Record<string, string> = {
+  athar: "/images/projects/athar.svg",
   finora: "/images/projects/finora.svg",
   elibrary: "/images/projects/elibrary.png",
   "api-security-auditor": "/images/projects/api-auditor.svg",
